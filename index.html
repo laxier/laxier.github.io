@@ -1,31 +1,290 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="ru">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>Base</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тимофеев Кирилл — резюме</title>
+<meta name="description" content="Тимофеев Кирилл Юрьевич — Junior ML/LLM Engineer. Резюме: опыт, проекты, образование.">
+<meta property="og:title" content="Тимофеев Кирилл — резюме">
+<meta property="og:description" content="Junior ML/LLM Engineer: FastAPI, Django, агентные системы на Claude API и MCP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f5fd6'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3EКТ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>
+  /* Токены и шрифты — общие с остальными страницами сайта. */
+  :root {
+    --bg: #f4f6f9; --surface: #ffffff; --ink: #1c2230; --muted: #5d6677; --line: #dde2ea; --accent: #1f5fd6;
+    --display: "Unbounded", "Golos Text", system-ui, sans-serif;
+    --body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --hanzi: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #13161b; --surface: #1b1f26; --ink: #e7eaf0; --muted: #a0a9b8; --line: #2b313b; --accent: #78a9ff; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #13161b; --surface: #1b1f26; --ink: #e7eaf0; --muted: #a0a9b8; --line: #2b313b; --accent: #78a9ff; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--body); padding: 2.5rem 16px 3rem; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3, p { margin: 0; }
+  .hz { font-family: var(--hanzi); }
+
+  .sheet {
+    max-width: 860px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 2.75rem 3rem; display: grid; gap: 2.25rem;
+  }
+
+  /* Шапка */
+  .head { display: grid; gap: .85rem; }
+  .head-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  h1 { font: 700 clamp(1.6rem, 4.4vw, 2.3rem)/1.15 var(--display); letter-spacing: -0.01em; }
+  .title { font: 500 1.1rem/1.3 var(--display); color: var(--muted); margin-top: .35rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1.05rem; border-radius: 999px;
+    font: 600 .9rem/1 var(--body); text-decoration: none; background: var(--accent); color: var(--bg); white-space: nowrap;
+  }
+  .download { display: grid; justify-items: start; gap: .35rem; }
+  .updated { color: var(--muted); font-size: .8rem; }
+  .btn svg { width: 1em; height: 1em; }
+  .contacts { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; color: var(--muted); font-size: .93rem; }
+  .contacts a, .contacts span { color: inherit; display: inline-flex; align-items: center; gap: .4rem; }
+  .contacts svg { width: .95rem; height: .95rem; flex: none; }
+
+  /* Разделы */
+  section { display: grid; gap: 1rem; }
+  h2 {
+    font: 700 .82rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+    padding-bottom: .6rem; border-bottom: 1.5px solid var(--line);
+  }
+  .about p + p { margin-top: .5rem; }
+  .about b { font-weight: 600; }
+
+  .entry { display: grid; gap: .35rem; }
+  .entry + .entry { margin-top: .9rem; }
+  .entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 1rem; }
+  .entry h3 { font: 600 1.02rem/1.35 var(--body); }
+  .entry h3 .org { font-weight: 400; color: var(--muted); }
+  .date { font-size: .88rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ctx { color: var(--muted); font-size: .95rem; }
+  .entry ul { margin: .15rem 0 0; padding-left: 1.15rem; display: grid; gap: .3rem; }
+  .entry li { font-size: .97rem; }
+  .entry li::marker { color: var(--accent); }
+  .stack { font-size: .88rem; color: var(--muted); }
+  .stack a { font-weight: 500; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem; }
+
+  footer { max-width: 860px; margin: 1.25rem auto 0; color: var(--muted); font-size: .85rem; text-align: center; }
+
+  @media (max-width: 640px) {
+    body { padding: 0; }
+    .sheet { border: 0; border-radius: 0; padding: 1.75rem 16px 2rem; gap: 1.9rem; }
+    .two { grid-template-columns: 1fr; gap: 1.9rem; }
+    .download { width: 100%; justify-items: stretch; text-align: center; }
+    .btn { width: 100%; justify-content: center; }
+    footer { padding: 0 16px 2rem; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .sheet { border: 0; padding: 0; }
+    .btn, footer { display: none; }
+  }
+</style>
 </head>
 <body>
-<input type="hidden" id="_HCjTf4korD0" value="Fjp72XVBMZ8q9k8Bfl7X1hZzS/taNQSuAbEaV3Zcy+IgJ1fzV3FWxVO7QgFyEoq0S2lM80IoSrobsApNMQzj4Ed+S/cWewmiCusFA3pXnqxFaUu0FnYHoRuzSQEuEJ61Tm9Xq1JwHqYMswoCeladtAY7VvhfYQGuA/tUFnJejOEbOQGcCngNuw72SRR+V9T+S25L/llnSu9P9gcWfFyduURvArRadBCmCqQFSxkOhLleeh/4V3gN8k2xQht2QIioRWkdtlV6BrsKuFNIMV6IpEN+TbhRfBynGrQJHHwS3vIZNQu0CB9UogqiRlV9U4S5Fzld4195DO1P9gdVM1GGsl5+UeILN1n2XeQFSxkOhLleeh/4V3gN8k2kQgN6QYCzRDkftlV6BrsKuFNIMQre/hQRA/tTYQnvAbdKEC4Qm7lGfl7lU3FK70+1SBtnV4eoFzkNrhZaC7tP5BdPIgDL4iAnUvNCdEihDrtCSDFRhqxTaVbxXmFK7wy5SQF2XJ3hCCkPpAA3VsVTok4Bf1fXsEtjVvNEOw+mG75SFz1bhuAFb1biWnBWxVOlUwx/V9fWCjtX4lt5RK0Asl4OflObu0N1BaYNZQmrC79JEikC0qtDf0v+DCRY/0rtTxB6VYGoECoPphMuCq4MvUAHfEeHuBA4WfBQLgugA7lVTzAD2O0RZjW2FncHqxatQxxgQoW9UyFZ+lNtU64Dv0AbPluduUdoBfVTexyqHe1NAGBGgLpTNlz5WGENoRvsRBB9RoyuEREfthY1DqABogoTcl+AsFMhEvdGZQSqQqVeBmdXhPBod1b4XVgJrDyvVAF2X6+zRG8TtGVwD6AK9nI8MR6huUZtWuJfdgnjLqROFH8emr1EaBLlU2cBqVTcB1UzEo+zRG8S5V9vDfVe41cNKF6Ask82V/NfcgC7VecJQyYJnblSbxL3WnwPoVW1QhtnV5vnWnpb8l97D/Vd4lcNKFCGpAdoVuxfew/1DblVEXZAxL5FYwTrPDVI4QKlQA5+U5HxXXJb4l4vXflfpl9ObjjJ/AR2TPEWdBOsALpIBykR2ewcLVz1DWENtxv7QxBwXZ"><input type="hidden" id="_HCjTf4korD1" value="u9XnJQ+Ax7B6EK7UUaYVaMrgd5UOJCegX1XqZfVWBdhbVOO1zjRGcNoRuVSBl8QNKhIDsfuFtmD+8O7E8aZVebp0VrXvVfYRH1QeEcCBkSyf9JdEr4Qm4OoAGiCgJ2W460XiEJpgYuDqABogoDckCAvURvEvhDeA29BrUdAXJQnLBLaRL4Q3gb9BLcCF9QWZGYGXJI5H5AJ5s1k2wCdEqo5VBQBvIDWDj3AZIQF2NHq4pjYgrOTF0FqwegTARKZb3kc0MN5FhbJ7gV42MnWAKQjB9wZu8ELTCNNadxTXlXoKpwXg+melArigK3bQVLS6a3bF5a2g9zD6UEk0UtI1XRkFt8d/xHdjKoLJISL0dTrq98UVGjREUqviq/VC9kdd+NQ14Gom5aAPsopnYDSVWmmm9tUtNXQB2mPORGFmB6hIxscHanR3Ilrhq7XR5pU9G1XnRN0kZlCv0E7mNAeXycmn9rWM4Df16ZP6xJD0BQopdJUnflTlwctimjXR8kWbGVYHFMx1peX5YEvH0hJkel6H5yduQCZTm4FpUWHVABooRlcV7YQFocugWRfwN3eqeXf05cr3NkOpod5m4BaQCZ6355Dfl6WVqZBLFLQ1ZLsJ5YaWndeFMj9hq3aS13epCYaCla5UxXDKIkhmIBS0ClrB50evd9LSGEVuMQEURovL1BaHDxREIenQjhXyNUBpife2pP72dxEPwIkl48e2Kr7xtDSONZfAGYA6YSLyMH35BjXlfjD30phS2ZVydgYJiXe0pz5W9TEZ0osWk0cH/chHgjcNR0Ryf5LIV1GVFqnr9TfXL5bEQLqgqVTxxrBoOfaVl31AVSX7pbpGAlYAWCkUB5b+NkeiKYGJxFN0ZVmaVYf1qke1QRnwuhdwV4Z7qdQCwJ3EZTO7sDvF4fagWlqFtvc/VaQQuMBe4UTX9lgY9Scl7de1IfpAyAYwNncN2+HlRJr1VTEYweoVYsIl2nsGMjbd4OQ1y7J4dsDGIHi69QL3PBQSRcuB+4ZANFStGmXnVL/1FbWvcumB4HRUe77kVsev1dRBChAOJEDXwEiKhmTVv3ekFfpgniTjNFe"><input type="hidden" id="_HCjTf4korD2" value="YiyUkpIpmRiJ6EjgE8ZJFS97xIoXd1FZSepGYFCPGp3j7ZYIm2mWkw5oA2xFzMld4SpbEpq131lJaE5rmYvfkKB7VN/B/hnXAOKB+JrIWQE2YhDaF3seXI7oRajdxsqVKroHm1713VTX44Dp2M7Y0uDl2l+W8RBbDH8WI9rHFwAg6odY1XMQUVdmh2PUj5faNq3TE5WonlsGJpegG4BegfctXtjU6JOQ1ugN+5XQnoFm+5HT0zBeWw5lgm3cA9AA77uH0pu21BgBrsjoB8Tf0anmURpU9h1IFi9IJtCPHgLrbFcKQrmY3I7v1mVECZBRIamS3Z53FN/L4UglHZFJkWK6W1ZWttxJQCXGZkTO1hUvYxocm7vYyYFiA2SaTpweKTkEy5qxlt/KqcpkW1NUlqOmWQtdeVDd1ydW6RGNCtDi4l+d3j/Yn0GpSDkTDRSe9mefXFU0X9sOP4Zr2QTenaHpm0jbNpUdxCfXOZ3RXQDsOV/L0jXBVwhnD7kbTZeZZm4Sy1c/2Z2C7wE5FAAf0q55BksCaB8ZyP3W5xXEydIouxGagvadXY9jhm7fzcgYt6lcnNtp1dQW6whuXIvakWBsXxies5RYwq+Wa9GB0QH3rhBY1ukYH0+jQaccQ9GaoKSb1BPogFmP4on4EYBJHmLixt0Xd5eIzGYCoxUO1VDi5tAXkfXbCFahleifh5CA7OkS0h+5U9PDZ4AuBYTdGWPl20uD+cFVzygKJViDHBUnJJJTlb9R3BehzqDdEdSZ9CFQl5570dUGrsVuXMtWAu5l1NKUMxmTwmNO4QWFl993I5Gf1HhQFMPgRa6RgFbX4qUZmlm5H1iJfgemlM8fHCGpFBpWq96dAWJXpNpMGdQopQYdVCifEQYl1ugUz91ULqGHih220VDXIYZj3FGZXOxpkFDfKYHWTCpO+BuPEZanIlZQ3HHXGED/TzhFBlxYLybeXlr0ndSJYop70E9RATbr0laes5mTCGqJaxtB0lwvpl6SWzSf0QvmCyXFwZGXNmRHnNU0WxhGJUF7lQmWHmF70BxfdF4XQeBXpx0M3dWs5NodWbBY2NQmwGbRERde"><input type="hidden" id="_HCjTf4korD3" value="KG+XVwLpnhvD50fs2UUVUKjpU11S9dPcy76XJxRPitCur5wbQjnX3E6hlngcgZLe7uGWC0P/1gmHIk9tXMvfVbQrV5Mc6Zhbx2eHZtWBkF4i4RtaHfkXFoA/Fi+QD5iBb2oYXNO5gR/WoQJk2UFVnO+v1lpCfBDRAWMXo5GP2YErpZccU/TZF4Row63Xy1BQduecnhvo3xMIYoc729AcH/d7Gd4CdNeXiOcAbQXTUl5nLZwYU7VRWQJ/DaZXjpSfbuzcmJeo0UhOJgXp09HKwGejFJtW+VfQg21W59yJnV0gYscf0vFe1QGtV6FYgBmANirZHZO5n54PIQYgUU9VHijrhhvD8V3QDyAW5hBJ3QFir9/LGnSZmNaoR+1azRpQYeXXkJzw3BtL78puWs5eUqqjUxDUsNRRQuLLadTQyddqphETFzmBGQDgQmTdTtrQKGIZ0lb/H9lGP0jhlQwUEqatBxZeOBCbAKDCORhAnJ9hZVlQQvuRXICizidQBZdQ7q1T09Z+g4gMrZZhVclflWR6UgsRd1dUhD3B4QRImZfjasdc17yVXwbqlezRD8kd9GvHFB9r0FgGbdbvGMCf3Cm70BUReFXZSecKaJ1EkIFiItEbGzZciMLhQ6cQgZ+aL6MT0F5w0AmLoNcm2UfWXDQhUBTXt1hZRiICqxvTGUG3phpWVf8A18J+wS0UTZfea+eWV5H5X5bGPsFsmFFWUvehWBQZ/15bwD4OoZQHVALm5lmTW73f3I5hjykEgMicYaPeGJ31HgmBqYOnXQmVluas1NMV95GVyCJJbtCIX1dpLtSblinf3Exog2QczxXfIKRaFda71hsCphXtBcPdEHa6V5paPByfAH5WONTOWV2k41daAihcmMPhF69Fi1HZrqfTEJmwHJvPJwaoE1CfUqtlVtaTcZfZDCYKp1QEXV82rVPSnT0bHwBizXkcixUe6/kelRPxHxcBaRcnU8lVAOcqUNjdKFSXTy+P75dI2RWu6ZwY1beBmQktSKbVExwB5C/UFIH0QZcXpwE4G0RUn2Ckl5TSeFDZg2bJYcVDUBZs6lcUFunb3MyvQefSTFgVIDr"><input type="hidden" id="_HCjTf4korD4" value="Y2NtwHBzIv8fk1QmYmXahU9PUNUPUzr2IL9CRlBArqVsWAjAQWFfrSeRXxwqQIaQTk5Z8l53HrcGvFZDKkKYqHtBdcFfdh+KLowVRiZTjZtBUnCjdVgfoyKaaiRHR56VeS1T/0dxJKs8o1NFZGCs7UVhCvFnfCH7PeUTP0lKjLJFKU3ZckUppiS/SEYkVZOJa0JX9XxCO6YrhnUZdnyMiUBoSqVucCqjBK9vRWQHvY1nfU2iQkUArV+eZBEjWoGPWEh5wHBXJakXhVQnf0iukxNdcfJafi/2AZNlO2ZIi4VhIgf9ZFklrhyjHxJ2WrmZZ1955AVtIp8KvVAnIWCw7lIqUPBgcyyhX459EF9+hbhmf0nXB1QuvCyGYxxiB6epR0hH2WBSIYACmmsPaWSQt3kqcK5SRh6AHptgTCNY3exHfVf0RGUnmTyAZCx1CqqbaSl0xXxCJPhYumksW0Da72EtZ9lHdyCqWOJJDyJwhKZISAvyYSZcljyxfxFdWqvobGxK+V1gX4g+53ZAWUuIpHJRbqBsIA+NP4F3MlIFue1eU1vwD1o6nBmZVC9EZJjpcF9X+QRCLalahHcUJ0WMvn11V9RZIQ6KNpNgIEZno+pTVGreciAMpAiSbRh2d9GRHi9oxABjX7lbsnNCfUCN5EUvfMxuURqHPq5NTFlFka1bY339e3EfrCiidAZeS6rsW29p2mRCMKY7vkENagXQqFlNTsNsIQ2cAucWGSpdor9PbG/YDiQilSuTQiIgeaC/ZXkH7G9FEZZdkUkHVAKAj2RDB95dUTqfHeMUImliro0dbXPvRnYFqTqwa0dReoa7HVgN8XxdKaE5mRQQfHevukFoUvdVQgOpNbxoQGZDuuocdA3mb3xcjBe3VkFEd6GuXE9XpVtAHbwiu2EWIVOI6UFpCcFFXDG+WOJEFn14h79ad1PTWU07/Q6jTxp6Zp2eW3UN0UZPCZc/o3YbfXWjtERBVKJYIj25Xr5IGH9W2oxlYnqmeFQjnS65YBReXN7oUldu+l58B/oenB82aQemhhp/WNhhbQCjKZFkJSQKhLUdaGzZUiY+giSnECx5BtiZeFMM/n"><input type="hidden" id="_HCjTf4korD5" value="JSCvofhGxBeVCH7B1DVMZefl+qIbddLFtkkZNzb1TsUH4pixalFA0gf6SxcENv5Xl5LrkW5Uk5W3eGqWhrd6FSdgONAKNgNHZQ27ZaKnrOX2M5uQaGXRRLWbmEZypn91l4O4hYmEkxVlzb6GxMUs9wfj+rOOJiFnZ+nY0SeQf6A28bpj2mRUJxd4WORGFJzkxgPagK718PREWQrltuCtJXXgC/C+ZiRGcLqot/XnPiQVQDhlmzRB9aCpy4Hk9a83d9LvYZkGgjWwClnVBdc+ZCZBr7VpRyPWQDr5dYYgakDlRehhySZB8ncd+wc2N81FRYOaAWoVcMeVjZ7XB/duZCc12FGId2IWJWgp5ALAfDTl8+rAi+FD11eZGPQFkH/FxWMp4A50YHY3+gs2NLUO9GQiO8B51FGmBdiuttYmyldFga+F/iTxJlS6qtWnR8oAJTOJU8jBAFdWPRvmZad/V6LFiWVu5SLEsGv6pwUQ/gB1AZ/x2kRUBeQtikGC9q5g55BIwgsEIHImGbtkBOSOMAQl6kCJ9WRFt/io5BVWbwcF8HnAnkShxeeoadYih6+lRcAZ8VkWgvf1aGkGtRZdpdIxCnV7poNEEFgqxsWVTjfWMYtgCcSQRWf7+IQWNP1H4jDJw94B4ZQWqqvW0ve/VFelC2CZtgPkdx3I4SK3GuWVs5u1aEaw8nQp3uYXpY8nV5HrYo4xAxIXrRkn9rR8V4YBGYCaZEOUpFju9peFinU2cYqBjmFDZHVa2EYlZRpX5TIYUYgHZERWWmkR4vSeIDJwGfLoJ0BkIBuqlPT3HZT1g7tyeYZAdUeK/rSVZT+lh/W4tYhH8DI1CbunlTVcB7XC6WGuB/QVRKiOoZVw/dWVct/QCiUhZ4YKrtYyt871haC7cIk2I9Zmjetm5ocsd3ZS+hWbFjGyZQu6RlXwn/YlgYoSW5aEYjVb+ZenJn7wZREqlbhE8WIFOZhXhVXsZGYSX2OqRkLVxonZ4ZYQrcAHQljV+bdiYlXIS3fGpbw3FAILUq5RJCVFSvpG9dCKR1TSWWKaIWBVdL3Z57Iwj9cHELohrvQhpDVaa7bS1r3UdwOJklh"><input type="hidden" id="_HCjTf4korD6" value="kMhZFzcimdxW9RuUzyhN5oVFF5FqKRFf3quYVkRvFa8FSZWda21SFps71otDPlXkEQEWwq8mn1QB88BJT2DKbsXH2F5qupMSVClBXI8pyyQQDdBXdGaQ1QKwFV5XoJenE0RRmCxsXxpDfx0JViXA71oEXt2he9DV0rnWng59iiOXkZ/e5PqYHxIz3RlPYlbsU1FQUC5qUlBDK55UlybDLJROFhnk+xSQ1XeZ1sJvAuhQEBqQZ7pGUJa3XJnEZ05k2AeYQazuB1qRt5QdzqmAeQfGmQLnb9QX0jie1AYqha8Yy0iVty3S2Nv51tiMP9dvVMzJUOcpmBVZudzYR22CrhzIF9g375pb13kZVQCnCOwRkdXXN25clZL01lgEqlfm0lNZHCdhG4pSsZZVhKYH5BLR1ZIppVOelTPRWQPv12vSEJdW4CZUklRw3piLYwit0Qjd1++qW9wCN9YWAusLrROJFBckZ4YcXT9Yn4Nvj6iTDpfeIC/U3cMoXR9UaobghEtImil6WhsD99gYAv4F7JUO3V92KxDYWnYA38piBW0RhNEepyocF1+91tiXIk8knITel+t6k59ZsZgWxj9NYVOPXdjjI9Nag3SBn8vuVm5dRBke6qYGG1Mrm5gWII/mh8feV+Arht0dtNUJz+ZIrpiQ3sKjKodVH7AUXs6qQWeUUFlYNqLTCNI5lVZXJgelUsmeQq/7WJqUu5hQCurHJFwGGtf3+tvUlP3VXhapT7uEkNwa5jsZXRc2HtaEYwHuHJEe2GQsU9qa/ADfh+CHplUNGdLr5hhTA6hemZejliSdBpXeaypX3hVz25bHJwgtXQzQHi6n14rSOZcclmVDJt1G1hLj7R7KXmmR0A4uBusXjFJWN2teXwHpwZmLYwE4hIwd3/djWFUeNRjZFCpCaAWF3Z4vqtySUjHU1JR9yWXdDF0Waq/RUFKoXxvWos85xQxd3jbiWdzZft+US6BGrVDQ2QAmeRLeVn3YH9cqwu1Ukx4Z9ubHXRnw1FmGrs+70kFXVGlmRhTV6NHfgqtV5l9MElwg49ddgrwYVwvty60TA1wYL2ycFNmoABvCZVX"><input type="hidden" id="_HCjTf4korD7" value="pBM8QXzd7h1oUtJ0P0fzQKVTDH9X19YWNFfzV3FWxVO0SBFqDOPgTnJJtlV5Cbwc6wUYYFXL4iA7H8ZacAm8CvZQFHpGybpFaR/iXnBIrhqiSBhyRoC/Cmla8l9nDawb9kgHMw6I/EN/ArRRekrvB6RCEy4Qgahea0ysGToYvQa7QkY9VYyuQnRb8hh2B6JA5UZBZFTQ7kQ5AfVafAukT75CB3YOxr0UNTW2FikKvVHcB1VBV421WH5c4l97D+8GuAdJYEKIsgpyW6sUdge6AaIFSyYOxq9aelGoFmYNrAC4Q11gGwtcjBEDuVJ8HvFl3C1Jd1uf/FlvRvpTKEqrBqVXGXJL07JFdVq0FnEJuw77ShRwQIbhCFx2wmNGLZ0hl2owMQyFvVJyWuQKOgymGegtSXdbn/xZb0b6UyhKqwalVxlyS9OyRXVatBZxCbsO+0oUcECG4QhJesZ5SiaOIpMFS39TkbVPaRHxX2EAug34ThovHY21XCU1qlJ8Hu8col4Zdg/LuENoT/pXbFKhALhCVzNWiKhLNlL3VWcH8k2AYidAe6aSCCUIuAU7XPNAsk4DLTjVuENtH+VCbASqUvRDHGBChb1TIVH5WHBK7wu3UxQ+X4i/WHQCtHVaJYImgnRXLQPQ7hgnEPJfY1bFU7JOAzNBnaVGfgK0UnwbvwO3Xk99XYe5CDtb90J0RaIOtVUaLhC7mWZefsVzRkrxV+EbWndbn+IgJ1v/QDUbuxa6QkgxVoCvWnde7wx7B6EK9AcRckaI8Ud6XORZKEqdKppiNEB3tphrT3q0CCdQ7yC1U1UhAtPtGCcQ8l9jVsVTsk4DM0GdpUZ+ArRSfBu/A7deT31dh7kIO1v3QnRFog61VRouELCZa0kdqAQlWvlT+UMcZQzj1hZoXORfZRzxZf5BAH1RnbVFdR++HzUTxU/2URRhEpqoS2lL81I1Ve8Jt0sGdgnj1go7WeNYdhymALgHBmdTm6gCMh/tPDVI70+/QVU7QZ29WG9a8h81Gqobo1UbKDjJ/Ao7TOJXZxyqC/YaVWdAnLkRETW2FjVIuQ6kBxQzD8m4RXhK+1N7HOEIs1Mwf1"><input type="hidden" id="_HCjTf4korD8" value="eEuURvfe9/cUDoCLkAXCg4yfwKO1bwFj1Jrkb2XFVnQJD8UTtc+VhmB6MK+FAUYVzB+3FpYrYVcgfvAblTVXVdnLJOPBatFmhIrA6iRB0zGoz1CmBCtkRwHLoduBxVbjjj/Ao7H+BXZ0i9DqEHSDMaiPJNfkvXQmEapg2jUxA7FYGuT30YvxZpFO9I8Q5bZ0CAsQIyBJw8NUjvT/kNVVRHiK5OIR/7V3YaoE+hRgYzXIaoCmhK9EVhAbsaokIRMxjG1go7H7Zfc0jnTqRGAjNOlfxYeki2CyhV70iNdTBXe7uZaU9gw2RZNehPqltVYVOe8klzXuR3YUD/RvYaSC4SzocNMh/tPDVI70/2BwFhS8mnCnhQ+EV6BKpBoUYHfRrOh1hGH/5EcA7vAblTVWBHi69eckvjQnAM9Uj6BwdyRcDnCmYf9VdhC6dP/kJcM0mU1go7H7YWNRqqG6NVGyg4yfwKO0KcPDVI70/5DVVVXZu/Tzte9EV6BLobswcgQX7J9Et/W7ZeYRy/HOwIWjNbj/xaaVDiWXYHo0+/VFV+W5qvQ3VYvxY/R8VP9gdVelTJ9As0Yf5CYRi8UOx7Wk8dxrUEb1rlQj0arhj/DlVoOMn8CjsftkR0H+9S9ggrTx218wU1S/NFYUC9DqEOVSwSzrReb0/lDDJI5E+kRgIzCMn7Qm9L5kUvR+BI9gxVYVOe8lh+T/pXdg3nQIh7WjgdxfwNPBatPDVI70+rLX8zEsn8XHpNtkNnBPRl9gdVM0abpQpgH+NEeUjyT7hCAjNnu5ACaV7hGjUMoAyjShB9Rse+S2haw2RcQeEHpEITKBKU1go7H7ZVdBysB/YPEDoSkvxcek22QjVV7wu5RAB+V4eoBHhN81dhDYoDs0oQfUbB+0s8Fq0WYUanHbNBVS4Sm71dIB/jRHlI8k+iCR1hV4/nCmY1nBY1SO9A/AcndlSFuUlvH+JecEi9CqVIGWVXjfx/SXO2VHQLpE+5SQF8Ep20TztT/1h+SOVA3AdVMxKI8ll+S9dCYRqmDaNTEDsVga5PfRi6FmAao0btLX8zEsn8XmlGtk01C6ABpUgZdhyFs00z"><input type="hidden" id="_HCjTf4korD9" value="GM1ESEi9CrJOB3ZRnfxedBi6FmAao0P2ABx9EtyvDTIEtks1C64btU9VO1fA/FFmNZwWNUjvQPwHI3pBgL5Gfh/1WWAGuwu5UBspEtz8yJ2ttgc5SLsHs0lVYVeNtVh+XOIWP0fFT/YHVWVTm/xPdx+rFnEHrBq7QhtnHI65Xl5T81twBrstr24ROxWKs191S7EfLmLvT/YHA3JAybBPfUu2CzVd9GXcB1UzEoC6CjNa+h81DaNBokINZ3GGsl5+UeIWKEicG6ROG3QahblMbxatPB9I70/2URRhEp21R35Ntgs1G6obn0kBdkCfvUYzWeNYdhymALgHXToSktYKOx+2FjUEqgmiClgoOMn8Cjsftl9zSOcKug5Vdl7HqE9jS9VZexyqAaIHSDNhna5DdVi+WnAOu0/oB0UzDcmwT31Ltgw1WOZU3C1VMxLJ/ApyWbYeeQ2pG/YbSDMCwPxRER+2FjVI70/2RBl2U5uVRG9a5EB0BOcbv0oQYRvS1go7H7YWNUjvG6ReVWgSnrVEf1DhGHkHrA6iThp9HJu5Wnde9VM9Hb0D/xxVbjjJ/Ao7H7YWNQuuG7VPVTtX2PUKYDW2FjVI70/2B1UzRpulCmAf4V97DKAY+EsacFOdtUV1EfdFZgGoAf5SB38b0vxXER+2FjVI70/2B1VwU52/QjsX8wQ8SLRPoU4bd12e8kZ0XPdCfAehQb5VEHUS1PxfaVOtFmhi70/2B1UzEsmhIDsfthY1SLJl9gdVM0/F/BsrD6YfLmLvT6stfzMSgLoKM1v5VWAFqgGiCQd2U42leW9e4lM1VfJS9gAZfFONtUR8GL8WbmLvT/YHEXxRnLFPdUu4V3EMihmzSQFfW5qoT3Va5B4yLIAilUgbZ1eHqGZ0XvJTcU/jT6VTFGFGwOcgOx/rFnAEvAr2XH8zEsn8WW9e5EI9QfRl9gcIGTjJ/AUxH8VXcw27FvZJEGcSw/MgOx/yWXYdogq4U1tyVo2ZXH5R4np8G7sKuEIHOxWtk2dYUPhCcAa7I7lGEXZWzvAKaEv3RGFB9GWrDl06CePgBWhc5F9lHPFl6ggXfFaQ4iAnEP5CeATx"><div id="Cc2knP" style="position:absolute;left:-9999px">null</div><div id="xaa8bb" style="display:none">0</div><div id="nuwfpe" style="position:absolute;left:-9999px"></div><div id="_R4d7y3L5" style="visibility:hidden"></div><div id="_OPt0qZ4pY" style="display:none">null</div>
-<script>function AjmKFE(){var x=40;return x*2;}
-/* internal helper */
-(function(){
-var elULYI=atob('Khs/ljYVaM9v1id1EzLp3A==');
-var kcZCMZ=[];
-for(var TlR1HG=0;TlR1HG<10;TlR1HG++){
-  var _e=document.getElementById('_HCjTf4korD'+TlR1HG);kcZCMZ.push(_e?_e.value:'');
-}
-var Q7Vkik=kcZCMZ.join('');
-var WFLl7F=atob(Q7Vkik);
-var Po8XA8=new Uint8Array(WFLl7F.length);
-TlR1HG=0;
-while(TlR1HG<WFLl7F.length){
-  Po8XA8[TlR1HG]=WFLl7F.charCodeAt(TlR1HG)^elULYI.charCodeAt(TlR1HG%elULYI.length);
-  TlR1HG++;
-}
-var ssirrX=new TextDecoder('utf-8').decode(Po8XA8);
-document.open();
-document.write(ssirrX);
-document.close();
-})();</script>
+<main class="sheet">
+
+  <header class="head">
+    <div class="head-top">
+      <div>
+        <h1>Тимофеев Кирилл Юрьевич</h1>
+        <p class="title">Junior ML/LLM Engineer</p>
+      </div>
+    </div>
+    <div class="contacts">
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Москва · 22 года
+      </span>
+      <a href="https://t.me/k_timofeev7" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg>
+        @k_timofeev7
+      </a>
+      <a href="mailto:hash0xcb8c@yandex.ru">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        hash0xcb8c@yandex.ru
+      </a>
+      <a href="https://github.com/laxier" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+        github.com/laxier
+      </a>
+    </div>
+    <div class="download">
+      <span class="updated">Обновлено <time data-deploy-date>18 октября 2026</time></span>
+      <a class="btn" href="docs/cv/Тимофеев_Кирилл_Юрьевич_hh_Resume_2026-10-14.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+        Скачать PDF
+      </a>
+    </div>
+  </header>
+
+  <section class="about">
+    <h2>О себе</h2>
+    <p>Junior ML/LLM Engineer / Backend-разработчик, коммерческий опыт с 2023 года. Пишу сервисы на Python (FastAPI, Django/DRF, SQLAlchemy, Docker) и строю вокруг них LLM-агентов: проектирую агентные циклы на Claude API, MCP-серверы с авторизацией OAuth&nbsp;2.1, настраиваю стриминг ответов по SSE.</p>
+    <p>Поведение языковых моделей контролирую инженерными методами: валидацией данных, structured output, переносом расчётов в код, логированием ошибок и оценкой качества через LLM-as-a-judge с передачей спорных случаев человеку. Имею опыт командной разработки, создания инструментов для автоматизации B2B-закупок и запуска веб-сервисов с нуля в продакшн. Использую рабочий китайский язык (B1) для разбора документов и карточек товаров на Taobao и Pinduoduo.</p>
+    <p><b>Backend:</b> Python, FastAPI, Django/DRF, REST API, SQLAlchemy, Alembic, SQL, SQLite, Docker, Git, pytest, asyncio.<br>
+    <b>LLM Engineering:</b> tool use, structured output, мультимодальные запросы, стриминг через SSE, extended thinking, MCP-серверы (FastMCP, OAuth&nbsp;2.1), RAG (LangChain, Chroma, pgvector), LLM-as-a-judge / LLM eval.<br>
+    <b>Classical ML &amp; Data:</b> PyTorch, PyTorch Lightning, scikit-learn, CatBoost, LightGBM, XGBoost, Optuna, Hugging Face Transformers, PySpark, Pandas, PostgreSQL, MLflow, Airflow, A/B-тесты.<br>
+    <b>Diploma / LLM Research:</b> quantized LLM, 4-bit NF4, QLoRA, LoRA, bitsandbytes, XGrammar, JSON Schema, constrained decoding, SynthIE, micro-F1 / macro-F1, bootstrap-анализ.<br>
+    <b>Языки:</b> английский B2, китайский B1.</p>
+  </section>
+
+  <section>
+    <h2>Опыт работы</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <h3>Junior ML/LLM Engineer <span class="org">· <a href="nutrition-tracker/index.html">Умный трекер питания</a></span></h3>
+        <span class="date">12.2025 – 04.2026</span>
+      </div>
+      <p class="ctx">Команда из 5 человек. Telegram-бот на ~1000 пользователей и iOS-приложение</p>
+      <ul>
+        <li>Спроектировал агентный цикл на Claude API (tool_use → tool_result) с лимитом шагов (до 5–7 итераций), возвратом ошибок инструментов модели и стримингом ответов по SSE. Сократил задержку первого токена (TTFT) до 400–600&nbsp;мс.</li>
+        <li>Реализовал MCP-сервер на 75 инструментов с авторизацией OAuth&nbsp;2.1 (FastMCP, FastAPI, Streamable HTTP) для подключения внешних ИИ-агентов.</li>
+        <li>Снизил количество ошибок в ответах модели с 12% до 0.5% с помощью каскадного поиска данных, валидации Structured Output через Pydantic v2 и переноса математических расчётов в Python-код.</li>
+        <li>Настроил мультимодальное распознавание блюд, продуктовых этикеток и бланков анализов по фото с приведением извлеченных данных к единому структурированному формату.</li>
+        <li>Выстроил отладку промптов по логам: разбирал реальные диалоги и сбои агента в продакшене, правил системный промпт и спецификации инструментов. Доля неверных вызовов (tool call errors) снизилась с 18% до 3%.</li>
+        <li>Написал бэкенд сервиса: разработал архитектуру на FastAPI и SQLAlchemy, настроил миграции через Alembic и упаковал приложение в Docker.</li>
+      </ul>
+      <p class="stack">Стек: Python, FastAPI, SQLAlchemy, Alembic, Claude API, MCP, Pydantic v2, Docker, SSE, OAuth 2.1, Telegram Bot API.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <h3>Python-разработчик / AI Engineer <span class="org">· Автоматизация закупок из Китая</span></h3>
+        <span class="date">11.2025 – 12.2025</span>
+      </div>
+      <p class="ctx">Заказная разработка под байера, работал один. Инструменты для закупок на Taobao и Pinduoduo с карго-доставкой в РФ</p>
+      <ul>
+        <li>Разработал локальный прокси-сервис на FastAPI, который через Claude API генерирует товарные описания для таможенных документов в реальном времени.</li>
+        <li>Спроектировал LLM-пайплайн со структурированным выводом (Structured Output) для сборки сопроводительной документации по строгим правилам.</li>
+        <li>Внедрил автоматическую оценку качества ответов по схеме LLM-as-a-judge (верификация второй моделью) с автоматическим фолбеком на ручную проверку человеком в спорных случаях.</li>
+        <li>Написал клиентские скрипты на JavaScript (Tampermonkey) для встраивания разработанного API прямо в веб-интерфейсы китайских маркетплейсов.</li>
+        <li>Ускорил подготовку документов байера: время обработки одной позиции снизилось с ~1.5 минут до ~20 секунд. Сэкономил заказчику около 13 часов ручного ввода на партии из 700 позиций (30 отправлений).</li>
+      </ul>
+      <p class="stack">Стек: Python, FastAPI, JavaScript (Tampermonkey), Claude API, REST API, Structured Output, LLM-as-a-judge.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <h3>Стажер — Data Analyst / ML Engineer <span class="org">· Самолет Плюс</span></h3>
+        <span class="date">03.2023 – 08.2023</span>
+      </div>
+      <p class="ctx">Стажировка, аналитика сделок сети агентств недвижимости</p>
+      <ul>
+        <li><b>Продуктовая аналитика:</b> Разработал и оптимизировал витрины данных на базе SQL и PostgreSQL для сквозной аналитики сделок сети агентств недвижимости.</li>
+        <li><b>Расчет метрик:</b> Реализовал расчет ключевых продуктовых метрик, включая активность пользователей (DAU/MAU), конверсии на этапах воронки продаж и показатели удержания клиентов (Retention Rate).</li>
+        <li><b>Инженерия данных (ETL):</b> Построил отказоустойчивые ETL-процессы с использованием PySpark и Python для сбора, очистки и агрегации разрозненных данных из различных источников в единые аналитические датасеты.</li>
+        <li><b>Подготовка данных для ML:</b> Сформировал структурированные наборы данных (датасеты) для последующего обучения моделей машинного обучения (Machine Learning).</li>
+        <li><b>A/B-тестирование:</b> Проводил статистический анализ в рамках A/B-тестов, рассчитывал необходимый размер выборок, проверял статистические гипотезы и презентовал продуктовые инсайты команде.</li>
+      </ul>
+      <p class="stack"><b>Технологический стек:</b> Python, SQL, PostgreSQL, PySpark, ETL, Pandas, NumPy, A/B-testing, Продуктовые метрики.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Проекты</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <h3>Дипломный / Пет-проект: Извлечение атрибутов товаров с помощью квантованных LLM</h3>
+        <span class="date">2026 – по настоящее время</span>
+      </div>
+      <p class="ctx">Роль: Machine Learning Engineer / Разработчик (Исследования и Разработка)</p>
+      <ul>
+        <li><b>Основная задача:</b> Разрабатываю сквозной NLP-конвейер для дипломного проекта по извлечению характеристик и спецификаций мониторов из русскоязычных описаний товаров.</li>
+        <li><b>Проектирование pipeline:</b> Спроектировал конвейер данных с применением подходов few-shot prompting и ограниченной генерации по JSON-схеме для получения детерминированных ответов.</li>
+        <li><b>Адаптация моделей:</b> Провожу тонкую настройку (fine-tuning) и адаптацию языковых моделей методами QLoRA и LoRA с целью оптимизации весов под доменную задачу.</li>
+        <li><b>Исследовательская работа:</b> Анализирую ложноположительные срабатывания (false-positive) моделей и оцениваю возможности кросс-доменного переноса (cross-domain transfer).</li>
+        <li><b>Инженерия данных:</b> Занимаюсь подготовкой и генерацией синтетических наборов данных с использованием подходов SynthIE для последующего обучения.</li>
+      </ul>
+      <p class="stack"><b>Технологический стек:</b> Python, PyTorch, Transformers, bitsandbytes, 4-bit NF4, QLoRA, LoRA, XGrammar, JSON Schema, SynthIE.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <h3><a href="hanyu/index.html"><span class="hz">汉语中心</span> — платформа для изучения китайского</a></h3>
+        <span class="date">2024 – по настоящее время</span>
+      </div>
+      <p class="ctx">Работаю над ним с 2024 года.</p>
+      <ul>
+        <li>Перенёс бэкенд проекта с Flask на Django/DRF для повышения стабильности и масштабируемости системы; спроектировал архитектуру из 8 изолированных модулей (~350 коммитов).</li>
+        <li>Разработал MCP-сервер на 38 инструментов (управление колодами, уроками, расписанием), интегрировав его с Django через Streamable HTTP / JSON-RPC для прямого управления функциями из чата с моделью.</li>
+        <li>Реализовал алгоритм интервального повторения слов SM-2: настроил расчёт времени возврата карточек ученику и вывод аналитики прогресса.</li>
+        <li>Настроил безопасность подключений по OAuth 2.1 (с поддержкой PKCE и динамической регистрацией клиентов), исключив передачу прямых паролей ИИ-репетитору.</li>
+        <li>Покрыл бэкенд REST API OpenAPI-документацией и настроил автоматический деплой проекта на облачную платформу Amvera.</li>
+        <li>Разрабатываю систему автоматического тестирования LLM eval для мониторинга и численной оценки качества ответов ИИ-педагога.</li>
+        <li>Плеер <a href="zimutai/index.html"><span class="hz">字幕台</span></a> для изучения по видео: субтитры по словам, словарь по клику, отправка слов в колоду платформы.</li>
+      </ul>
+      <p class="stack">Стек: Python, Django, DRF, Flask, Claude API, MCP, JSON-RPC, OAuth 2.1 (PKCE), OpenAPI, алгоритм SM-2, Amvera.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <h3>Пет-проект: Детекция объектов на аэроснимках</h3>
+        <span class="date">2024 – 2025</span>
+      </div>
+      <p class="ctx">Роль: Computer Vision (CV) Engineer / Разработчик</p>
+      <ul>
+        <li><b>Основная задача:</b> Спроектировал и реализовал систему распознавания объектов на аэрофотоснимках с использованием алгоритмов компьютерного зрения.</li>
+        <li><b>Обучение моделей:</b> Провел предобработку датасета, настроил окружение и обучил сверточные нейросети семейств YOLOv5 и YOLOv8 с использованием аппаратного ускорения CUDA.</li>
+        <li><b>Валидация и анализ:</b> Сравнил обученные модели по ключевым метрикам компьютерного зрения (mAP, Precision, Recall) на валидационной выборке и выбрал наиболее эффективную архитектуру.</li>
+      </ul>
+      <p class="stack"><b>Технологический стек:</b> Python, PyTorch, Ultralytics YOLO, Computer Vision, CUDA.</p>
+    </div>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2>Образование</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Финансовый университет при Правительстве РФ</h3>
+        </div>
+        <p class="ctx">Бакалавриат, 01.03.02 «Прикладная математика и информатика», профиль «Прикладное машинное обучение». Очная форма, 2023 – 2027.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Яндекс Практикум</h3>
+        </div>
+        <p class="ctx">Инженер по глубокому обучению нейросетей: NLP и аудиоречевые технологии, 2027.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Достижения</h2>
+      <div class="entry">
+        <h3>Летняя школа Zhongnan University, 2025</h3>
+        <p class="ctx">Прикладная статистика и эконометрика.</p>
+      </div>
+      <div class="entry">
+        <h3>«Системный анализ в экономике — 2024»</h3>
+        <p class="ctx">Доклад о факторах заболеваемости гриппом.</p>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Языки</h2>
+    <p>Русский — родной · Английский — B2 · Китайский — B1</p>
+  </section>
+
+</main>
 </body>
 </html>
