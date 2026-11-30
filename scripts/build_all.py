@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 BUILD_CV = ROOT / "scripts/build_cv.py"
 SITE = ROOT / "index.html"
-PDF = ROOT / "docs/cv/Тимофеев_Кирилл_Юрьевич_hh_Resume_2026-10-14.pdf"
+PDF = ROOT / "docs/cv/Тимофеев_Кирилл_Юрьевич_hh_Resume_2026-11-30.pdf"
 
 
 def run(source: str, output: Path) -> None:

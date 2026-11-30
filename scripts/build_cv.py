@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "docs/cv/hh-template.html"
-DEFAULT_OUTPUT = ROOT / "docs/cv/Тимофеев_Кирилл_Юрьевич_hh_Resume_2026-10-14.pdf"
+DEFAULT_OUTPUT = ROOT / "docs/cv/Тимофеев_Кирилл_Юрьевич_hh_Resume_2026-11-30.pdf"
 
 
 def build(source: Path, output: Path) -> None:
